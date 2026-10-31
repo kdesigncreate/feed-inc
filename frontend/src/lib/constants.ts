@@ -57,7 +57,7 @@ export const CASE_FILTERS = [
     { key: 'novelty', label: 'ノベルティ' }
   ] as const;
   
-  export const GOOGLE_TAG_MANAGER_ID = 'GTM-5NVRMGLH' as const;
+  export const GOOGLE_TAG_MANAGER_ID = 'GTM-MDDM6ZSP' as const;
 
 // API設定
 export const API_CONFIG = {

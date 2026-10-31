@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 // import { PerformanceOptimizer } from '@/components/PerformanceOptimizer';
 // import ErrorBoundary from '@/components/ErrorBoundary';
 
@@ -51,6 +52,7 @@ export default function RootLayout({
         <meta httpEquiv="x-dns-prefetch-control" content="off" />
       </head>
       <body className={`${notoSansJP.variable} font-noto-sans-jp antialiased`} suppressHydrationWarning>
+        <GoogleTagManager />
         {children}
       </body>
     </html>
