@@ -258,7 +258,7 @@ make setup-git-hooks   # プリコミットセキュリティフック設定
 
 ## 静的サイト（さくらのレンタルサーバ）
 
-公開サイトの原本は `static-site/` の HTML です。Laravel・MySQL・管理画面・Next.js のビルドは使いません。
+さくらのレンタルサーバで公開するサイトの原本は `static-site/` の HTML です。Laravel・MySQL・管理画面・Next.js のビルドは使いません。
 
 - 文言修正は `static-site/` の HTML を直接編集し、コミットしてから変更したファイルを公開フォルダへアップロードします。
 - アップロードするのは `static-site/` の中身です（`.htaccess` を含む）。フォルダ自体は公開しません。
@@ -268,5 +268,4 @@ make setup-git-hooks   # プリコミットセキュリティフック設定
 - 多くの画像は `img-opt/` に 640・1080・1920 の3サイズがあります。差し替えるときは3つとも更新します。
 - 表示確認: `cd static-site && python3 -m http.server 8000`（`.htaccess` は無効）
 
-`frontend/` は作り替え前の Next.js 版です。`npm run build` をしても `static-site/` には反映されません。
-また、`frontend/Dockerfile` と `docker-compose.yml` の nextjs サービスはこのブランチでは使えません。
+`frontend/`・`backend/` は旧サイト（Next.js + Laravel）のコードです。変更しても `static-site/` には反映されません。
