@@ -256,17 +256,17 @@ make setup-git-hooks   # プリコミットセキュリティフック設定
 4. ブランチにプッシュ（`git push origin feature/amazing-feature`）
 5. Pull Requestを作成
 
-## 静的サイトとしての公開（さくらのレンタルサーバ）
+## 静的サイト（さくらのレンタルサーバ）
 
-公開サイトは Next.js の静的書き出し（`output: 'export'`）で生成します。Laravel・MySQL・管理画面は使いません。
+公開サイトの原本は `static-site/` の HTML です。Laravel・MySQL・管理画面・Next.js のビルドは使いません。
 
-```bash
-cd frontend
-npm ci
-npm run fetch-articles   # 旧サーバー稼働中のみ。記事データを公開 API から取り直す
-npm run build            # out/ に HTML と圧縮済み画像を出力
-```
+- 文言修正は `static-site/` の HTML を直接編集し、コミットしてから変更したファイルを公開フォルダへアップロードします。
+- アップロードするのは `static-site/` の中身です（`.htaccess` を含む）。フォルダ自体は公開しません。
+- 見た目は `assets/css/style.css`、動作は `assets/js/site.js` を編集します。
+- ヘッダー・フッターは各ページに書かれているため、全ページを修正します（404.html を除く）。
+- 記事を追加するときは `knowledge/記事名/index.html` のほか、ナレッジ一覧（`data-category`）、カテゴリーの件数（各記事のサイドバーも）、トップの最新3件、`sitemap.xml` も修正します。
+- 多くの画像は `img-opt/` に 640・1080・1920 の3サイズがあります。差し替えるときは3つとも更新します。
+- 表示確認: `cd static-site && python3 -m http.server 8000`（`.htaccess` は無効）
 
-- `frontend/out/` の中身（`.htaccess` を含む）を公開フォルダへアップロードします。ビルドはローカルで行います。
-- 記事の追加・修正は `frontend/src/data/articles.json`（件数は `categories.json`）を編集して再ビルドします。
-- `frontend/Dockerfile` と `docker-compose.yml` の nextjs サービスはこの構成では使えません。
+`frontend/` は作り替え前の Next.js 版です。`npm run build` をしても `static-site/` には反映されません。
+また、`frontend/Dockerfile` と `docker-compose.yml` の nextjs サービスはこのブランチでは使えません。
