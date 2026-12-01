@@ -57,23 +57,23 @@ export const homeMetadata = generatePageMetadata(
 export const companyMetadata = generatePageMetadata(
   '会社概要',
   '株式会社フィードの会社概要、企業理念、アクセス情報をご紹介。1990年設立、リアル×デジタルでプロモーション企画・制作を手がける専門会社です。',
-  '/company'
+  '/company/'
 );
 
 export const servicesMetadata = generatePageMetadata(
   'サービス一覧',
   '株式会社フィードのサービス紹介。店頭販促、デザイン、キャンペーン、イベント、デジタルプロモーション、営業ツール、ノベルティなど、リアル×デジタルでプロモーション企画・制作を手がけます。',
-  '/services'
+  '/services/'
 );
 
 export const casesMetadata = generatePageMetadata(
   '事例紹介',
   '株式会社フィードの制作事例をご紹介。店頭販促、デザイン、キャンペーン、イベントなど、様々な業界のクライアント様の課題解決事例をご覧いただけます。',
-  '/cases'
+  '/cases/'
 );
 
 export const knowledgeMetadata = generatePageMetadata(
   'ナレッジ・記事一覧',
   '株式会社フィードのナレッジ・記事一覧。店頭販促、デザイン、キャンペーン、イベント、デジタルプロモーション、営業ツール、ノベルティに関する専門知識や事例を紹介します。',
-  '/knowledge'
+  '/knowledge/'
 );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -8,8 +8,7 @@ import { HeroSection } from '../components/HeroSection';
 import { CasesSlider } from '../components/CasesSlider';
 import { LogoSlider } from '../components/LogoSlider';
 import { Card } from '../components/Card';
-import { articleApi } from '../lib/api';
-import type { Article } from '../types';
+import { articles as allArticles } from '../lib/staticData';
 import { SERVICE_CATEGORIES } from '../lib/constants';
 import { Button } from '../components/Button';
 
@@ -31,29 +30,7 @@ const workflows = [
 ];
 
 export default function Home() {
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [articlesLoading, setArticlesLoading] = useState(true);
-  const [articlesError, setArticlesError] = useState<string | null>(null);
-
-  // Fetch latest articles
-  useEffect(() => {
-    const fetchLatestArticles = async () => {
-      try {
-        setArticlesLoading(true);
-        const response = await articleApi.getArticles({ published_only: true });
-        // Get the latest 3 articles
-        const latestArticles = response.data?.slice(0, 3) || [];
-        setArticles(latestArticles);
-      } catch (error) {
-        console.error('Failed to fetch articles:', error);
-        setArticlesError('記事の取得に失敗しました');
-      } finally {
-        setArticlesLoading(false);
-      }
-    };
-
-    fetchLatestArticles();
-  }, []);
+  const articles = allArticles.slice(0, 3);
 
   // Format date for display
   const formatDate = (dateString: string) => {
@@ -61,7 +38,8 @@ export default function Home() {
     return date.toLocaleDateString('ja-JP', {
       year: 'numeric',
       month: '2-digit',
-      day: '2-digit'
+      day: '2-digit',
+      timeZone: 'Asia/Tokyo'
     }).replace(/\//g, '.');
   };
 
@@ -315,21 +293,7 @@ export default function Home() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {articlesLoading ? (
-            // Loading state - show 3 skeleton cards
-            Array(3).fill(0).map((_, index) => (
-              <div key={index} className="animate-pulse">
-                <div className="bg-gray-200 h-48 rounded-lg mb-4"></div>
-                <div className="bg-gray-200 h-4 rounded mb-2"></div>
-                <div className="bg-gray-200 h-3 rounded w-3/4"></div>
-              </div>
-            ))
-          ) : articlesError ? (
-            // Error state
-            <div className="col-span-3 text-center text-red-500">
-              {articlesError}
-            </div>
-          ) : articles.length > 0 ? (
+          {articles.length > 0 ? (
             // Display articles
             articles.map((article) => (
               <Card

@@ -1,73 +1,28 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { articleApi } from '@/lib/api';
-import type { Article, Category } from '@/types';
-import { articleErrorHandler } from '@/lib/errorHandler';
-import { LoadingSpinner } from '@/components/LoadingSpinner';
+import { articles, categories } from '@/lib/staticData';
+import { generatePageMetadata } from '@/lib/metadata';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return articles.map(({ slug }) => ({ slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  const article = articles.find(({ slug }) => slug === params.slug);
+  if (!article) return {};
+  const description = (article.excerpt || '').replace(/\s+/g, ' ').trim();
+  return generatePageMetadata(article.title, description, `/knowledge/${article.slug}/`);
+}
 
 export default function KnowledgeDetail({ params }: { params: { slug: string } }) {
-  const [article, setArticle] = useState<Article | null>(null);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [articleData, categoriesData] = await Promise.all([
-          articleApi.getArticle(params.slug),
-          articleApi.getCategories(),
-        ]);
-        setArticle(articleData);
-        setCategories(categoriesData);
-      } catch (err: unknown) {
-        setError(articleErrorHandler.notFound(err));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (params.slug) {
-      fetchData();
-    }
-  }, [params.slug]);
-
-  if (loading) {
-    return (
-      <div className="font-main bg-gray-50 min-h-screen">
-        <Header />
-        <main className="pt-20 pb-20 flex justify-center items-center">
-          <LoadingSpinner />
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (error || !article) {
-    return (
-      <div className="font-main bg-gray-50 min-h-screen">
-        <Header />
-        <main className="pt-20 pb-20">
-          <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-0">
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-              {error || '記事が見つかりません'}
-            </div>
-            <div className="mt-8">
-              <Link href="/knowledge" className="text-blue-600 hover:underline text-sm">← 一覧に戻る</Link>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  const article = articles.find(({ slug }) => slug === params.slug);
+  if (!article) notFound();
 
   return (
     <div className="font-main bg-gray-50 min-h-screen">
@@ -98,7 +53,7 @@ export default function KnowledgeDetail({ params }: { params: { slug: string } }
                   {categories.map((category) => (
                     <li key={category.key}>
                       <Link
-                        href={`/knowledge?category=${category.key}`}
+                        href={`/knowledge/?category=${category.key}`}
                         className={`block w-full text-left px-3 py-2 rounded-md transition-colors duration-200 ${
                           article.category === category.label
                             ? 'bg-blue-100 text-blue-700'
@@ -123,8 +78,8 @@ export default function KnowledgeDetail({ params }: { params: { slug: string } }
               </div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 leading-tight">{article.title}</h1>
               <div className="flex items-center gap-4 mb-8 text-sm text-gray-500">
-                <span>{new Date(article.published_at).toLocaleDateString('ja-JP')}</span>
-                <span>著者: {article.author}</span>
+                <span>{new Date(article.published_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}</span>
+                {article.author && <span>著者: {article.author}</span>}
               </div>
               <div className="prose prose-blue max-w-none text-gray-900">
                 <div dangerouslySetInnerHTML={{ __html: article.content }} />

@@ -4,10 +4,7 @@ import { Header } from '@/components/Header';
 import { SkipLink } from '@/components/SkipLink';
 // import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { Footer } from '@/components/Footer';
-// import { servicesMetadata } from '@/lib/metadata';
 import { ServiceCardComponent } from '@/components/ServiceCard';
-
-// export const metadata = servicesMetadata;
 
 const services = [
   {

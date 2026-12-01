@@ -255,3 +255,18 @@ make setup-git-hooks   # プリコミットセキュリティフック設定
 3. 変更をコミット（`git commit -m 'Add amazing feature'`）
 4. ブランチにプッシュ（`git push origin feature/amazing-feature`）
 5. Pull Requestを作成
+
+## 静的サイトとしての公開（さくらのレンタルサーバ）
+
+公開サイトは Next.js の静的書き出し（`output: 'export'`）で生成します。Laravel・MySQL・管理画面は使いません。
+
+```bash
+cd frontend
+npm ci
+npm run fetch-articles   # 旧サーバー稼働中のみ。記事データを公開 API から取り直す
+npm run build            # out/ に HTML と圧縮済み画像を出力
+```
+
+- `frontend/out/` の中身（`.htaccess` を含む）を公開フォルダへアップロードします。ビルドはローカルで行います。
+- 記事の追加・修正は `frontend/src/data/articles.json`（件数は `categories.json`）を編集して再ビルドします。
+- `frontend/Dockerfile` と `docker-compose.yml` の nextjs サービスはこの構成では使えません。

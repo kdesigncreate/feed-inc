@@ -17,6 +17,7 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.feed-inc.com/" },
   title: "プロモーション企画・制作会社 | リアル×デジタル支援 | 株式会社フィード",
   description: "フィードは、リアルとデジタルの両面からプロモーションやPR、ブランディングを支援する専門会社です。企業の成長をサポートする独自の企画・制作を提供しています",
   keywords: "プロモーション, 企画, 制作, デザイン, デジタルマーケティング, ブランディング, PR",
@@ -44,7 +45,6 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <head>
-        <link rel="canonical" href="https://www.feed-inc.com/" />
         <meta name="format-detection" content="telephone=no" />
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
         <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />

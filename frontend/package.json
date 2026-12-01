@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "TZ=Asia/Tokyo next build && node scripts/optimize-images.mjs",
+    "fetch-articles": "node scripts/fetch-articles.mjs",
     "lint": "next lint"
   },
   "dependencies": {

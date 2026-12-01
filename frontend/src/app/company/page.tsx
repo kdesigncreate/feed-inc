@@ -7,9 +7,6 @@ import { SkipLink } from '@/components/SkipLink';
 // import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { Footer } from '@/components/Footer';
 import { usePerformanceOptimization } from '@/hooks/usePerformanceOptimization';
-// import { companyMetadata } from '@/lib/metadata';
-
-// export const metadata = companyMetadata;
 
 export default function Company() {
   usePerformanceOptimization();

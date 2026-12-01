@@ -1,0 +1,27 @@
+[
+  {
+    "key": "all",
+    "label": "すべて",
+    "count": 4
+  },
+  {
+    "key": "store",
+    "label": "店頭販促",
+    "count": 1
+  },
+  {
+    "key": "campaign",
+    "label": "キャンペーン",
+    "count": 1
+  },
+  {
+    "key": "sales",
+    "label": "営業ツール",
+    "count": 1
+  },
+  {
+    "key": "design",
+    "label": "デザイン",
+    "count": 1
+  }
+]

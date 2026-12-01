@@ -1,53 +1,23 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { articleApi } from '@/lib/api';
-import type { Article, Category } from '@/types';
-import { handleDataFetchError } from '@/lib/errorHandler';
-import { LoadingSpinner } from '@/components/LoadingSpinner';
+import { articles, categories } from '@/lib/staticData';
 import { isValidImageUrl } from '@/lib/imageUtils';
 
 function KnowledgeContent() {
-  const searchParams = useSearchParams();
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [activeFilter, setActiveFilter] = useState(searchParams?.get('category') || 'all');
+  const [activeFilter, setActiveFilter] = useState('all');
 
+  // ?category= を初期表示に反映（HTML には全記事を出力する）
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [articlesResponse, categoriesResponse] = await Promise.all([
-          articleApi.getArticles({ published_only: true }),
-          articleApi.getCategories(),
-        ]);
-        
-        setArticles(articlesResponse.data || []);
-        setCategories(categoriesResponse);
-      } catch (err) {
-        setError(handleDataFetchError(err));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  // URLパラメータの変更を監視
-  useEffect(() => {
-    const category = searchParams?.get('category');
+    const category = new URLSearchParams(window.location.search).get('category');
     if (category) {
       setActiveFilter(category);
     }
-  }, [searchParams]);
+  }, []);
 
   const getCategoryKey = (category: string) => {
     const categoryMap: { [key: string]: string } = {
@@ -87,15 +57,7 @@ function KnowledgeContent() {
         </section>
         <div className="py-16 px-4 sm:px-6 lg:px-12 bg-gray-50">
           <div className="max-w-7xl mx-auto">
-            {loading ? (
-              <div className="flex justify-center items-center py-20">
-                <LoadingSpinner />
-              </div>
-            ) : error ? (
-              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-                {error}
-              </div>
-            ) : (
+            {(
               <div className="flex flex-col-reverse lg:flex-row gap-8">
                 {/* Sidebar */}
                 <aside className="lg:w-1/4">
@@ -169,7 +131,7 @@ function KnowledgeContent() {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center space-x-3">
                               <span className="text-sm text-gray-500">
-                                {new Date(article.published_at).toLocaleDateString('ja-JP')}
+                                {new Date(article.published_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                               </span>
                               <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">
                                 {article.category}
@@ -202,9 +164,7 @@ function KnowledgeContent() {
 export default function Knowledge() {
   return (
     <div className="font-main">
-      <Suspense fallback={<LoadingSpinner />}>
-        <KnowledgeContent />
-      </Suspense>
+      <KnowledgeContent />
     </div>
   );
 }
